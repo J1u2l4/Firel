@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F9FC">
+
+  <title>Lusaka Fire & Rescue | Emergency Response Service</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  >
+</head>
+
+<body>
+
+  <!-- HOME SCREEN -->
+  <main id="homeScreen" class="screen">
+    <div class="page">
+
+      <header class="header">
+
+        <div class="logo">
+          <img src="logo.jpeg" id="img1" alt="Lusaka Fire and Rescue Service logo">
+        </div>
+
+        <div class="brand">
+          <div class="brand-name">Lusaka Fire & Rescue</div>
+          <div class="brand-subtitle">FIRE AND EMERGENCY RESPONSE SERVICE</div>
+        </div>
+
+      </header>
+
+      <section class="introduction">
+        <p class="greeting">Fire and rescue emergency assistance</p>
+
+        <h1>
+          We're ready to<br>
+          <span>respond and rescue.</span>
+        </h1>
+
+        <p class="description">
+          Request fire and rescue assistance in Lusaka. Submit your
+          emergency details and allow the service to obtain your
+          location so responding personnel can find the incident.
+        </p>
+      </section>
+
+      <section class="emergency-card">
+
+        <div class="emergency-icon">🚒</div>
+
+        <h2>Need fire or rescue assistance?</h2>
+
+        <p class="card-description">
+          Submit an emergency report with your location and contact
+          information.
+        </p>
+
+        <label class="input-label" for="phoneInput">
+          Contact phone number *
+        </label>
+
+        <input
+          id="phoneInput"
+          class="phone-input"
+          type="tel"
+          inputmode="numeric"
+          maxlength="10"
+          placeholder="Enter your phone number"
+          autocomplete="tel"
+        >
+
+        <p class="input-hint">
+          Responding personnel may use this number to contact you.
+        </p>
+
+        <button id="requestButton" class="request-button" type="button">
+          <span id="requestButtonText">REQUEST FIRE & RESCUE</span>
+          <span class="arrow">→</span>
+        </button>
+
+        <p class="card-footer">
+          Your contact number and GPS location will be saved
+          before submitting your emergency report.
+        </p>
+
+      </section>
+
+      <!-- SERVICES -->
+      <section class="how-section">
+
+        <h2>Our emergency response services</h2>
+
+        <div class="step">
+          <div class="step-number">1</div>
+
+          <div>
+            <h3>Fire emergency response</h3>
+            <p>
+              Report fire incidents and provide the location
+              where assistance is required.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+
+          <div>
+            <h3>Rescue assistance</h3>
+            <p>
+              Report incidents requiring rescue assistance
+              and provide accurate location information.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+
+          <div>
+            <h3>Emergency location sharing</h3>
+            <p>
+              Your submitted coordinates help authorised
+              responding personnel identify the incident location.
+            </p>
+          </div>
+        </div>
+
+      </section>
+<!-- SECOND LOGO -->
+<section class="secondary-logo-section">
+  <img
+    src="logo.png"
+    id="img2"
+    alt="Partner organisation logo"
+  >
+</section>
+      <footer class="footer">
+        <p>Lusaka Fire & Rescue</p>
+        <small>Emergency Response Service · Lusaka, Zambia</small>
+      </footer>
+
+    </div>
+  </main>
+
+
+  <!-- LOCATION SCREEN -->
+  <main id="locationScreen" class="screen hidden">
+
+    <div class="location-page">
+
+      <h1 class="location-title">Incident location</h1>
+
+      <p class="location-description">
+        This is the location saved when you submitted your
+        fire or rescue emergency report.
+      </p>
+
+      <div class="map-container">
+
+        <div id="patientMap"></div>
+
+        <div id="mapPlaceholder" class="map-placeholder">
+          <div class="spinner"></div>
+          <strong>Loading incident location...</strong>
+        </div>
+
+      </div>
+
+
+      <!-- BUSY CARD -->
+      <section id="busyCard" class="busy-card hidden">
+
+        <div class="busy-icon">!</div>
+
+        <h2>RESPONSE TEAM BUSY</h2>
+
+        <p class="busy-description">
+          The response team is currently attending to another emergency.
+        </p>
+
+        <p class="busy-footer">
+          Please contact the relevant emergency service directly
+          if immediate assistance is required.
+        </p>
+
+      </section>
+
+
+      <!-- COUNTDOWN -->
+      <section id="countdownCard" class="countdown-card">
+
+        <p class="countdown-message">
+          Please remain available on your phone while your
+          emergency report is being processed.
+        </p>
+
+        <div id="countdownNumber" class="countdown-number">
+          30.000s
+        </div>
+
+        <p class="countdown-footer">
+          This timer is not an estimated response or arrival time
+          and does not confirm that a rescue team has been dispatched.
+        </p>
+
+        <button id="abortButton" class="abort-button" type="button">
+          CANCEL REPORT
+        </button>
+
+      </section>
+
+
+      <!-- COORDINATES -->
+      <section class="location-card">
+
+        <h2>Incident coordinates</h2>
+
+        <p id="latitudeText" class="coordinate-text">
+          Latitude: Loading...
+        </p>
+
+        <p id="longitudeText" class="coordinate-text">
+          Longitude: Loading...
+        </p>
+
+        <p id="accuracyText" class="accuracy-text">
+          Accuracy: Loading...
+        </p>
+
+        <p class="saved-text">
+          Location loaded from this device's local storage.
+        </p>
+
+      </section>
+
+
+      <!-- REQUEST STATUS -->
+      <section class="location-card">
+
+        <h2>Report status</h2>
+
+        <p id="requestMessage" class="message">
+          Loading your saved incident location...
+        </p>
+
+        <div id="statusLoader" class="spinner small-spinner"></div>
+
+        <p id="requestError" class="error hidden"></p>
+
+        <p id="phoneLoaded" class="saved-text hidden">
+          Contact number loaded successfully.
+        </p>
+
+        <button id="backHomeButton" class="back-home-button" type="button">
+          Back
+        </button>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+
+  <!-- SCRIPTS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
