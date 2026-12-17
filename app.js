@@ -8,7 +8,7 @@
   const SUBMITTED_KEY = "ambulance_request_submitted";
 
   // Vercel backend connected to Neon
-  const EMERGENCY_API_URL = "https://ambu-lance.vercel.app/emergency";
+  const EMERGENCY_API_URL = "https://fires-dusky.vercel.app//emergency";
 
   // Mapbox public access token
   const MAPBOX_ACCESS_TOKEN =
